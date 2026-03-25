@@ -18,13 +18,21 @@ class User extends Authenticatable
      * The attributes that are mass assignable.
      *
      * @var list<string>
+     *  * @method \Laravel\Sanctum\NewAccessToken createToken(string $name, array $abilities = ['*'])
      */
     protected $fillable = [
         'name',
         'email',
         'password',
     ];
-
+    public function workspaces()
+    {
+        return $this->belongsToMany(Workspace::class, 'workspace_owners')->withPivot('role');
+    }
+    public function ownedWorkspaces()
+    {
+        return $this->hasMany(Workspace::class, 'owner_id');
+    }
     /**
      * The attributes that should be hidden for serialization.
      *
