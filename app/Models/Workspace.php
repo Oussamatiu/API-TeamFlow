@@ -14,9 +14,13 @@ class Workspace extends Model
     {
         return $this->belongsToMany(User::class, 'workspace_owners')->withPivot('role');
     }
-    
+
     public function owner()
     {
         return $this->belongsTo(User::class, 'owner_id');
+    }
+    public function projects()
+    {
+        return $this->hasMany(Project::class);
     }
 }

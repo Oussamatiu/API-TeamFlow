@@ -82,8 +82,9 @@ class WorkspacesController extends Controller
      */
     public function update(Request $request, Workspace $workspace)
     {
-        $this->authorize('update', $workspace);
+        
             try{
+                $this->authorize('update', $workspace);
                 $validated = $request->validate([
                     'name' => 'sometimes|required|string',
                 ]);
@@ -100,6 +101,11 @@ class WorkspacesController extends Controller
                     'message' => 'Validation failed',
                     'errors' => $e->errors()
                 ], 422);
+            }catch(\Illuminate\Auth\Access\AuthorizationException $e){
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Unauthorized'
+                ], 403);
             }
 
     }

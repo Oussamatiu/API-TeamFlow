@@ -21,7 +21,7 @@ class WorkspacePolicy
      */
     public function view(User $user, Workspace $workspace): bool
     {
-        return false;
+        return $workspace->users()->where('user_id', $user->id)->exists();
     }
 
     /**
@@ -29,7 +29,7 @@ class WorkspacePolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
